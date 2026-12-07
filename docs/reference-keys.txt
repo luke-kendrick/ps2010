@@ -158,7 +158,7 @@ main-effect-for-a-factor-with-three-or-more-levels
 descriptive-statistics-10
 plot-1
 post-hoc-multiple-comparisons
-workshop-9-data-visualisation-for-lab-reports
+data-visualisation-for-lab-reports
 bar-chart
 exercise-1.1-import-data
 exercise-1.2-build-the-bar-chart

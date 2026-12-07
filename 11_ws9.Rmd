@@ -1,4 +1,4 @@
-# Workshop 9: Data Visualisation for Lab Reports
+# Data Visualisation for Lab Reports
 
 ## **Learning Outcomes** {.unnumbered}
 
