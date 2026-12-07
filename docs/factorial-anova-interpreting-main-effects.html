@@ -55,7 +55,7 @@
 <li><a class="" href="factorial-anova-repeated-design.html"><span class="header-section-number">9</span> Factorial ANOVA (Repeated Design)</a></li>
 <li><a class="active" href="factorial-anova-interpreting-main-effects.html"><span class="header-section-number">10</span> Factorial ANOVA (Interpreting Main Effects)</a></li>
 <li><a class="" href="workshop-9-data-visualisation-for-lab-reports.html"><span class="header-section-number">11</span> Workshop 9: Data Visualisation for Lab Reports</a></li>
-<li><a class="" href="workshop-10-non-parametric-statistics.html"><span class="header-section-number">12</span> Workshop 10: Non-Parametric Statistics</a></li>
+<li><a class="" href="non-parametric-statistics.html"><span class="header-section-number">12</span> Non-Parametric Statistics</a></li>
 </ul>
 
         <div class="book-extra">
@@ -119,8 +119,8 @@
 <p>This time you need the descriptive statistics for <strong>only</strong> the factor you are interested in, here it is <code>cond</code>.</p>
 <p>To do this, you <strong>only</strong> need to include the factor you care about in the <code>group-by()</code> part of the code.</p>
 <div class="sourceCode" id="cb143"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">cond</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">cond</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>mean_fear <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fear</span><span class="op">)</span>,</span>
 <span>            sd_fear <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">fear</span><span class="op">)</span>,</span>
 <span>            n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -166,8 +166,8 @@
 <p>This time you need the descriptive statistics for <strong>only</strong> the factor you are interested in, this time it is <code>time</code> which has three levels.</p>
 <p>To do this, you <strong>only</strong> need to include the factor you care about in the <code>group-by()</code> part of the code.</p>
 <div class="sourceCode" id="cb145"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">time</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">time</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>mean_fear <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fear</span><span class="op">)</span>,</span>
 <span>            sd_fear <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">fear</span><span class="op">)</span>,</span>
 <span>            n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -198,7 +198,7 @@
 <span>  adjust <span class="op">=</span> <span class="st">"bonferroni"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co">#Cohen's D (change to paired = FALSE if a between subjects factor)</span></span>
-<span><span class="va">datalong</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<span><span class="va">datalong</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu">rstatix</span><span class="fu">::</span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/cohens_d.html">cohens_d</a></span><span class="op">(</span></span>
 <span>    <span class="va">fear</span> <span class="op">~</span> <span class="va">time</span>,</span>
 <span>    paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>

@@ -168,7 +168,7 @@ violin-plot-2
 box-plot-1
 line-chart
 snowman-plot
-workshop-10-non-parametric-statistics
+non-parametric-statistics
 exercise-1-import-and-prepare-data
 exercise-2-descriptive-statistics
 exercise-3-friedmans-anova

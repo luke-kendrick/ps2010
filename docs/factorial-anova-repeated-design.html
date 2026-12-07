@@ -55,7 +55,7 @@
 <li><a class="active" href="factorial-anova-repeated-design.html"><span class="header-section-number">9</span> Factorial ANOVA (Repeated Design)</a></li>
 <li><a class="" href="factorial-anova-interpreting-main-effects.html"><span class="header-section-number">10</span> Factorial ANOVA (Interpreting Main Effects)</a></li>
 <li><a class="" href="workshop-9-data-visualisation-for-lab-reports.html"><span class="header-section-number">11</span> Workshop 9: Data Visualisation for Lab Reports</a></li>
-<li><a class="" href="workshop-10-non-parametric-statistics.html"><span class="header-section-number">12</span> Workshop 10: Non-Parametric Statistics</a></li>
+<li><a class="" href="non-parametric-statistics.html"><span class="header-section-number">12</span> Non-Parametric Statistics</a></li>
 </ul>
 
         <div class="book-extra">
@@ -127,7 +127,7 @@
 <details class="dropdown"><summary>
 ❓ Help
 </summary><div class="sourceCode" id="cb126"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va">dat</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va">dat</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="cn">NULL</span>, <span class="cn">NULL</span>, <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
 </details><hr>
 </div>
@@ -137,7 +137,7 @@
 </h3>
 <p>As some of the variables are repeated measures, you will need to check if the data in its current form is in long format and pivot if needed.</p>
 <div class="sourceCode" id="cb127"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op">&lt;-</span> <span class="va">data</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op">&lt;-</span> <span class="va">data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
 <span>    cols <span class="op">=</span> <span class="op">-</span><span class="va">subject</span>,</span>
 <span>    names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"cond"</span>, <span class="st">"time"</span><span class="op">)</span>,</span>
@@ -169,7 +169,7 @@
 </h3>
 <p>The <code>cond</code> and <code>time</code> variables are both factors, and so they need to be coded as a “Factor”.</p>
 <div class="sourceCode" id="cb128"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op">&lt;-</span> <span class="va">datalong</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span> </span>
+<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op">&lt;-</span> <span class="va">datalong</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>cond <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">cond</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"neutral"</span>, <span class="st">"negative"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>         time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">time</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"elevator"</span>, <span class="st">"start"</span>, <span class="st">"end"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>The variable names are clear enough, and so no renaming needed.</p>
@@ -193,7 +193,7 @@
 <p>Check row 127 of the data and make a note of the subject number. It will be best to remove this case as they did not complete the full experiment.</p>
 <p>The code below will filter out any subject IDs you place in the <code>NULL</code>. Remember, be specific, R needs the exact subject ID as it appears in the data set.</p>
 <div class="sourceCode" id="cb131"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op">&lt;-</span> <span class="va">datalong</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op">&lt;-</span> <span class="va">datalong</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">subject</span> <span class="op">!=</span> <span class="st">"NULL"</span><span class="op">)</span></span></code></pre></div>
 <p>After you have completed these steps, try to re-run your descriptive statistics again.</p>
 </details><hr>
@@ -325,7 +325,7 @@ You’ll know the correction has been applied as the degrees of freedom are <str
 </ul></details><hr>
 <p>Now obtain the statistics for the pairwise comparisons so you can interpret them alongside the afex_plot().</p>
 <div class="sourceCode" id="cb140"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rvlenth.github.io/emmeans/reference/emmeans.html">emmeans</a></span><span class="op">(</span><span class="va">mod</span>, <span class="op">~</span> <span class="va">cond</span><span class="op">*</span><span class="va">time</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span> </span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rvlenth.github.io/emmeans/reference/emmeans.html">emmeans</a></span><span class="op">(</span><span class="va">mod</span>, <span class="op">~</span> <span class="va">cond</span><span class="op">*</span><span class="va">time</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://rvlenth.github.io/emmeans/reference/contrast.html">contrast</a></span><span class="op">(</span>interaction <span class="op">=</span> <span class="st">"pairwise"</span>, </span>
 <span>           simple <span class="op">=</span> <span class="st">"each"</span>, </span>
 <span>           combine <span class="op">=</span> <span class="cn">FALSE</span>, </span>
@@ -334,8 +334,8 @@ You’ll know the correction has been applied as the degrees of freedom are <str
 <p>In total, you will need three t-tests per <code>cond</code> (three for neutral, three for negative). The Bonferroni adjustment (used in the published paper) is applied to account for multiple comparisons.</p>
 <p>Remember to include effect sizes…</p>
 <div class="sourceCode" id="cb141"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">cond</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">datalong</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">cond</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>      <span class="fu">rstatix</span><span class="fu">::</span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/cohens_d.html">cohens_d</a></span><span class="op">(</span></span>
 <span>        <span class="va">fear</span> <span class="op">~</span> <span class="va">time</span>,</span>
 <span>        paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>

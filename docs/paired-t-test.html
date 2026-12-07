@@ -55,7 +55,7 @@
 <li><a class="" href="factorial-anova-repeated-design.html"><span class="header-section-number">9</span> Factorial ANOVA (Repeated Design)</a></li>
 <li><a class="" href="factorial-anova-interpreting-main-effects.html"><span class="header-section-number">10</span> Factorial ANOVA (Interpreting Main Effects)</a></li>
 <li><a class="" href="workshop-9-data-visualisation-for-lab-reports.html"><span class="header-section-number">11</span> Workshop 9: Data Visualisation for Lab Reports</a></li>
-<li><a class="" href="workshop-10-non-parametric-statistics.html"><span class="header-section-number">12</span> Workshop 10: Non-Parametric Statistics</a></li>
+<li><a class="" href="non-parametric-statistics.html"><span class="header-section-number">12</span> Non-Parametric Statistics</a></li>
 </ul>
 
         <div class="book-extra">
@@ -150,7 +150,7 @@
 <p>Change the NULL values and use the help drop down option for the solution.</p>
 <p>Save the descriptives in an object called <code>mem_stats</code> (shorthand for memory descriptive statistics) to not overwrite the object from the previous chapter.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mem_stats</span> <span class="op">&lt;-</span> <span class="va">NULL1</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">mem_stats</span> <span class="op">&lt;-</span> <span class="va">NULL1</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>mean.neg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">NULL2</span><span class="op">)</span>,</span>
 <span>            sd.neg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">NULL2</span><span class="op">)</span>,</span>
 <span>            mean.neu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">NULL3</span><span class="op">)</span>,</span>
@@ -158,7 +158,7 @@
 <details class="dropdown"><summary>
 ❓ Help
 </summary><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mem_stats</span> <span class="op">&lt;-</span> <span class="va">memory</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">mem_stats</span> <span class="op">&lt;-</span> <span class="va">memory</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>mean.neg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">neg</span><span class="op">)</span>,</span>
 <span>            sd.neg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">neg</span><span class="op">)</span>,</span>
 <span>            mean.neu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">neu</span><span class="op">)</span>,</span>
@@ -177,7 +177,7 @@
 <p>The code below will create a long format version of the data suitable for any ggplot work. For today, focus on the difference between the wide data vs. long data structures, rather than the code.</p>
 <p>You’ll use this code again in the future where you can learn about it properly.</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">longd</span> <span class="op">&lt;-</span> <span class="va">memory</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">longd</span> <span class="op">&lt;-</span> <span class="va">memory</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">neg</span>, <span class="va">neu</span><span class="op">)</span>,</span>
 <span>               names_to <span class="op">=</span> <span class="st">"emotion"</span>,</span>
 <span>               values_to <span class="op">=</span> <span class="st">"d"</span><span class="op">)</span></span></code></pre></div>
@@ -235,7 +235,7 @@
 <p>No need for a calculator here, you can use code to work out these scores:</p>
 <p>Here it is fine to use the wide dataset called <code>memory</code>.</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">memory</span> <span class="op">&lt;-</span> <span class="va">memory</span> <span class="op"><a href="https://rdrr.io/pkg/magrittr/man/pipe.html">%&gt;%</a></span></span>
+<code class="sourceCode R"><span><span class="va">memory</span> <span class="op">&lt;-</span> <span class="va">memory</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>diff <span class="op">=</span> <span class="va">neu</span><span class="op">-</span><span class="va">neg</span><span class="op">)</span></span></code></pre></div>
 <details class="dropdown"><summary>
 🔍 Code Explained

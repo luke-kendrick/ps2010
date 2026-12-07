@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>12 Non-Parametric Statistics | PS2010 Workshop Code Book</title>
+<meta name="author" content="Luke Kendrick">
+<meta name="description" content="Aims: Practice importing and wrangling data ready for analysis. Practice using non-parametric statistics for a one-way repeated design, including any follow-up analyses.  12.1 Exercise 1: Import...">
+<meta name="generator" content="bookdown 0.42 with bs4_book()">
+<meta property="og:title" content="12 Non-Parametric Statistics | PS2010 Workshop Code Book">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Aims: Practice importing and wrangling data ready for analysis. Practice using non-parametric statistics for a one-way repeated design, including any follow-up analyses.  12.1 Exercise 1: Import...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="12 Non-Parametric Statistics | PS2010 Workshop Code Book">
+<meta name="twitter:description" content="Aims: Practice importing and wrangling data ready for analysis. Practice using non-parametric statistics for a one-way repeated design, including any follow-up analyses.  12.1 Exercise 1: Import...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">PS2010 Workshop Code Book</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="descriptive-statistics-and-plots.html"><span class="header-section-number">1</span> Descriptive Statistics and Plots</a></li>
+<li><a class="" href="two-sample-t-test.html"><span class="header-section-number">2</span> Two-Sample t-Test</a></li>
+<li><a class="" href="paired-t-test.html"><span class="header-section-number">3</span> Paired t-Test</a></li>
+<li><a class="" href="one-way-anova-independent.html"><span class="header-section-number">4</span> One-Way ANOVA (Independent)</a></li>
+<li><a class="" href="one-way-anova-repeated.html"><span class="header-section-number">5</span> One-Way ANOVA (Repeated)</a></li>
+<li><a class="" href="data-cleaning-and-wrangling-experimental-research.html"><span class="header-section-number">6</span> Data Cleaning and Wrangling (Experimental Research)</a></li>
+<li><a class="" href="factorial-anova-independent-design.html"><span class="header-section-number">7</span> Factorial ANOVA (Independent Design)</a></li>
+<li><a class="" href="factorial-anova-mixed-design.html"><span class="header-section-number">8</span> Factorial ANOVA (Mixed Design)</a></li>
+<li><a class="" href="factorial-anova-repeated-design.html"><span class="header-section-number">9</span> Factorial ANOVA (Repeated Design)</a></li>
+<li><a class="" href="factorial-anova-interpreting-main-effects.html"><span class="header-section-number">10</span> Factorial ANOVA (Interpreting Main Effects)</a></li>
+<li><a class="" href="workshop-9-data-visualisation-for-lab-reports.html"><span class="header-section-number">11</span> Workshop 9: Data Visualisation for Lab Reports</a></li>
+<li><a class="active" href="non-parametric-statistics.html"><span class="header-section-number">12</span> Non-Parametric Statistics</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="non-parametric-statistics" class="section level1" number="12">
+<h1>
+<span class="header-section-number">12</span> Non-Parametric Statistics<a class="anchor" aria-label="anchor" href="#non-parametric-statistics"><i class="fas fa-link"></i></a>
+</h1>
+<p><strong>Aims:</strong></p>
+<ul>
+<li>Practice importing and wrangling data ready for analysis.</li>
+<li>Practice using non-parametric statistics for a one-way repeated design, including any follow-up analyses.</li>
+</ul>
+<div id="exercise-1-import-and-prepare-data" class="section level2" number="12.1">
+<h2>
+<span class="header-section-number">12.1</span> Exercise 1: Import and Prepare Data<a class="anchor" aria-label="anchor" href="#exercise-1-import-and-prepare-data"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb170"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rpkgs.datanovia.com/rstatix/">rstatix</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"coin"</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://coin.r-forge.r-project.org">coin</a></span><span class="op">)</span></span></code></pre></div>
+<p>Import the data set called <code>exercise_uni.csv</code></p>
+<p>This is a data set which looked at the average number of hours per week university students engaged in any form of physical exercise, across three time points: before, during, and after university. This is a repeated measures design.</p>
+<p>The aim of this study was to determine if levels of physical exercise changed over time.</p>
+<div class="sourceCode" id="cb171"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/view.html">view</a></span><span class="op">(</span><span class="va">mydata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">mydata</span><span class="op">)</span></span></code></pre></div>
+<p>The data are not in long format. Use the code below to change this changing <code>NULL</code> where necessary. The code below assumes you have saved the original data set as an object called <code>mydata</code>.</p>
+<div class="sourceCode" id="cb172"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">longd</span> <span class="op">&lt;-</span> <span class="va">mydata</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">NULL</span><span class="op">:</span><span class="cn">NULL</span><span class="op">)</span>,</span>
+<span>               names_to <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>               values_to <span class="op">=</span> <span class="st">"exercise"</span><span class="op">)</span></span>
+<span>               </span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/view.html">view</a></span><span class="op">(</span><span class="va">longd</span><span class="op">)</span> <span class="co">#take a look at what the above code has done. nice and long!</span></span></code></pre></div>
+<p>You should probably code <code>time</code> as a factor, but also reorder the levels. As a standard, where there are multiple levels, RStudio will pop them in alphabetical order. However, our levels have a meaningful order. At the moment alphabetically they are: <code>after</code>, <code>before</code>, <code>druing</code> which is unhelpful.</p>
+<p>Change these so that they’re in the correct order: <code>before</code>, <code>during</code>, <code>after</code>. Change <code>NULL</code> in the code to do this.</p>
+<pre><code>longd$time &lt;- factor(longd$time, levels = c("NULL", "NULL", "NULL"))</code></pre>
+</div>
+<div id="exercise-2-descriptive-statistics" class="section level2" number="12.2">
+<h2>
+<span class="header-section-number">12.2</span> Exercise 2: Descriptive Statistics<a class="anchor" aria-label="anchor" href="#exercise-2-descriptive-statistics"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb174"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">desc</span> <span class="op">&lt;-</span> <span class="va">longd</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>median <span class="op">=</span> <span class="cn">NULL</span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/view.html">view</a></span><span class="op">(</span><span class="va">desc</span><span class="op">)</span></span></code></pre></div>
+<p>Change <code>NULL</code> in the code above. Remember, as you are using non-parametric statistics you should consider if you want to use the mean or something else…</p>
+<div class="sourceCode" id="cb175"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">longd</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">exercise</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html">geom_violin</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_classic</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="exercise-3-friedmans-anova" class="section level2" number="12.3">
+<h2>
+<span class="header-section-number">12.3</span> Exercise 3: Friedman’s ANOVA<a class="anchor" aria-label="anchor" href="#exercise-3-friedmans-anova"><i class="fas fa-link"></i></a>
+</h2>
+<p>Run the ANOVA and ask for effect size. Remember to use the formula <code>DV ~ IV | id</code>. Change <code>NULL</code></p>
+<div class="sourceCode" id="cb176"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/friedman.test.html">friedman.test</a></span><span class="op">(</span><span class="cn">NULL</span> <span class="op">~</span> <span class="cn">NULL</span> <span class="op">|</span> <span class="cn">NULL</span>, data <span class="op">=</span> <span class="va">longd</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/friedman_effsize.html">friedman_effsize</a></span><span class="op">(</span><span class="cn">NULL</span> <span class="op">~</span> <span class="cn">NULL</span> <span class="op">|</span> <span class="cn">NULL</span>, data <span class="op">=</span> <span class="va">longd</span><span class="op">)</span></span></code></pre></div>
+<p>Interpret the output. If the main effect is significant, post-hoc tests are needed. Amend the code below by changing <code>NULL</code> so your data set variables are in the correct place.</p>
+<div class="sourceCode" id="cb177"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">longd</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_test.html">pairwise_wilcox_test</a></span><span class="op">(</span></span>
+<span>    <span class="cn">NULL</span> <span class="op">~</span> <span class="cn">NULL</span>,</span>
+<span>    paired <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>    p.adjust.method <span class="op">=</span> <span class="st">"holm"</span><span class="op">)</span></span>
+<span>    </span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_effsize.html">wilcox_effsize</a></span><span class="op">(</span><span class="cn">NULL</span> <span class="op">~</span> <span class="cn">NULL</span>, data <span class="op">=</span> <span class="va">longd</span>, paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-table"><table class="table table-sm"><tbody><tr class="odd">
+<td>Well Done. You have reached the end of the workshop</td>
+</tr></tbody></table></div>
+</div>
+<div id="code-for-all-four-non-parametric-tests" class="section level2" number="12.4">
+<h2>
+<span class="header-section-number">12.4</span> Code for all Four Non-Parametric Tests<a class="anchor" aria-label="anchor" href="#code-for-all-four-non-parametric-tests"><i class="fas fa-link"></i></a>
+</h2>
+<p>The code below is for all four statistics covered in the lecture. These are included below as you might want the code for your year 3 final year project, if you use non-parametric analyses for your project data analysis.</p>
+</div>
+<div id="mann-whitney-u-or-wilcoxon-rank-sum" class="section level2" number="12.5">
+<h2>
+<span class="header-section-number">12.5</span> Mann-Whitney U (or Wilcoxon Rank-Sum)<a class="anchor" aria-label="anchor" href="#mann-whitney-u-or-wilcoxon-rank-sum"><i class="fas fa-link"></i></a>
+</h2>
+<p>To use this code you will need to change:</p>
+<ul>
+<li>
+<code>DV</code> to the dependent variable.</li>
+<li>
+<code>IV</code> to the independent variable.</li>
+<li>
+<code>DATA</code> to the name of the object which has your data.</li>
+</ul>
+<div class="sourceCode" id="cb178"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/wilcox.test.html">wilcox.test</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>, data <span class="op">=</span> <span class="va">DATA</span><span class="op">)</span> <span class="co"># provides W and p statistics</span></span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_effsize.html">wilcox_effsize</a></span><span class="op">(</span><span class="va">rt</span> <span class="op">~</span> <span class="va">drink</span>, data <span class="op">=</span> <span class="va">mydata</span><span class="op">)</span> <span class="co"># provides rank-biserial correlation r statistic and magnitude</span></span></code></pre></div>
+</div>
+<div id="kruskal-wallis" class="section level2" number="12.6">
+<h2>
+<span class="header-section-number">12.6</span> Kruskal-Wallis<a class="anchor" aria-label="anchor" href="#kruskal-wallis"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>
+<code>DV</code> to the dependent variable.</li>
+<li>
+<code>IV</code> to the independent variable.</li>
+<li>
+<code>DATA</code> to the name of the object which has your data.</li>
+</ul>
+<div class="sourceCode" id="cb179"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/kruskal.test.html">kruskal.test</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>, data <span class="op">=</span> <span class="va">DATA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/kruskal_effsize.html">kruskal_effsize</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>, data <span class="op">=</span> <span class="va">DATA</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">#pairwirse comparisons if main effect is signifcant</span></span>
+<span><span class="va">DATA</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_test.html">pairwise_wilcox_test</a></span><span class="op">(</span></span>
+<span>    <span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>,</span>
+<span>    paired <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>    p.adjust.method <span class="op">=</span> <span class="st">"holm"</span><span class="op">)</span></span>
+<span>    </span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_effsize.html">wilcox_effsize</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>, data <span class="op">=</span> <span class="va">DATA</span><span class="op">)</span> <span class="co"># provides rank-biserial correlation r statistic and magnitude</span></span></code></pre></div>
+</div>
+<div id="wilcoxon-signed-rank" class="section level2" number="12.7">
+<h2>
+<span class="header-section-number">12.7</span> Wilcoxon-Signed Rank<a class="anchor" aria-label="anchor" href="#wilcoxon-signed-rank"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>
+<code>DV</code> to the dependent variable.</li>
+<li>
+<code>IV</code> to the independent variable.</li>
+<li>
+<code>DATA</code> to the name of the object which has your data.</li>
+</ul>
+<p>Your data need to be in long format for this analysis, as it is a repeated measures design.</p>
+<div class="sourceCode" id="cb180"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_test.html">pairwise_wilcox_test</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>, data <span class="op">=</span> <span class="va">DATA</span>, paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_effsize.html">wilcox_effsize</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>, data <span class="op">=</span> <span class="va">DATA</span>, paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># provides rank-biserial correlation r statistic and magnitude</span></span></code></pre></div>
+</div>
+<div id="friedmans-anova" class="section level2" number="12.8">
+<h2>
+<span class="header-section-number">12.8</span> Friedman’s ANOVA<a class="anchor" aria-label="anchor" href="#friedmans-anova"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>
+<code>DV</code> to the dependent variable.</li>
+<li>
+<code>IV</code> to the independent variable.</li>
+<li>
+<code>DATA</code> to the name of the object which has your data.</li>
+<li>
+<code>id</code> should be the name of the <code>id</code> variable (identifier for each participant)</li>
+</ul>
+<p>Your data need to be in long format for this analysis, as it is a repeated measures design.</p>
+<div class="sourceCode" id="cb181"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/friedman.test.html">friedman.test</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span> <span class="op">|</span> <span class="va">id</span>, data <span class="op">=</span> <span class="va">DATA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/friedman_effsize.html">friedman_effsize</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span> <span class="op">|</span> <span class="va">id</span>, data <span class="op">=</span> <span class="va">DATA</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">#pairwirse comparisons if main effect is signifcant</span></span>
+<span><span class="va">DATA</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_test.html">pairwise_wilcox_test</a></span><span class="op">(</span></span>
+<span>    <span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>,</span>
+<span>    paired <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>    p.adjust.method <span class="op">=</span> <span class="st">"holm"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/rstatix/reference/wilcox_effsize.html">wilcox_effsize</a></span><span class="op">(</span><span class="va">DV</span> <span class="op">~</span> <span class="va">IV</span>, data <span class="op">=</span> <span class="va">DATA</span>, paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="workshop-9-data-visualisation-for-lab-reports.html"><span class="header-section-number">11</span> Workshop 9: Data Visualisation for Lab Reports</a></div>
+<div class="empty"></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#non-parametric-statistics"><span class="header-section-number">12</span> Non-Parametric Statistics</a></li>
+<li><a class="nav-link" href="#exercise-1-import-and-prepare-data"><span class="header-section-number">12.1</span> Exercise 1: Import and Prepare Data</a></li>
+<li><a class="nav-link" href="#exercise-2-descriptive-statistics"><span class="header-section-number">12.2</span> Exercise 2: Descriptive Statistics</a></li>
+<li><a class="nav-link" href="#exercise-3-friedmans-anova"><span class="header-section-number">12.3</span> Exercise 3: Friedman’s ANOVA</a></li>
+<li><a class="nav-link" href="#code-for-all-four-non-parametric-tests"><span class="header-section-number">12.4</span> Code for all Four Non-Parametric Tests</a></li>
+<li><a class="nav-link" href="#mann-whitney-u-or-wilcoxon-rank-sum"><span class="header-section-number">12.5</span> Mann-Whitney U (or Wilcoxon Rank-Sum)</a></li>
+<li><a class="nav-link" href="#kruskal-wallis"><span class="header-section-number">12.6</span> Kruskal-Wallis</a></li>
+<li><a class="nav-link" href="#wilcoxon-signed-rank"><span class="header-section-number">12.7</span> Wilcoxon-Signed Rank</a></li>
+<li><a class="nav-link" href="#friedmans-anova"><span class="header-section-number">12.8</span> Friedman’s ANOVA</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>PS2010 Workshop Code Book</strong>" was written by Luke Kendrick. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>
