@@ -168,3 +168,12 @@ violin-plot-2
 box-plot-1
 line-chart
 snowman-plot
+workshop-10-non-parametric-statistics
+exercise-1-import-and-prepare-data
+exercise-2-descriptive-statistics
+exercise-3-friedmans-anova
+code-for-all-four-non-parametric-tests
+mann-whitney-u-or-wilcoxon-rank-sum
+kruskal-wallis
+wilcoxon-signed-rank
+friedmans-anova
